@@ -103,6 +103,32 @@ def depthFirstSearch(problem):
 def breadthFirstSearch(problem):
     """Search the shallowest nodes in the search tree first."""
     "*** YOUR CODE HERE ***"
+    from util import Queue
+    toVisit = Queue()
+    start = problem.getStartState()
+    seen = [start]
+    path = []
+    toVisit.push((start, []))
+
+    foundGoal = False
+    while not toVisit.isEmpty() and not foundGoal:
+        currState, path = toVisit.pop()
+        if problem.isGoalState(currState):
+            print("FOUND DA FUCKING GOAL: ", pos)
+            foundGoal = True
+            print("DA PATH: ", path)
+            return path
+
+        neighbors = problem.getSuccessors(currState)
+        for pos, dir, cost in neighbors:
+            if pos not in seen:
+                seen.append(pos)
+                updatedPath = path + [dir]
+                # parent[pos] = currState
+                toVisit.push((pos, updatedPath))
+    # if no path
+    return []
+         
     util.raiseNotDefined()
 
 def uniformCostSearch(problem):
